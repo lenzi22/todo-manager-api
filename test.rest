@@ -1,0 +1,40 @@
+
+### GET: Retrieve all tasks
+GET http://localhost:3000/tasks
+
+### GET: Retrieve task by ID
+GET http://localhost:3000/tasks/1
+
+### GET: Test missing task
+GET http://localhost:3000/tasks/99
+
+### POST: Create a task
+POST http://localhost:3000/tasks
+Content-Type: application/json
+
+{
+    "title": "Learn MongoDB"
+}
+
+### PUT: Replace task 1
+PUT http://localhost:3000/tasks/1
+Content-Type: application/json
+
+{
+    "title": "Master Node.js and Express",
+    "completed": true
+}
+
+### PATCH: Partially update task 1
+PATCH http://localhost:3000/tasks/1
+Content-Type: application/json
+
+{
+    "completed": false
+}
+
+### DELETE: Delete task 2
+DELETE http://localhost:3000/tasks/2
+
+### GET: Verify deletion
+GET http://localhost:3000/tasks
