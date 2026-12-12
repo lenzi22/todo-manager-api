@@ -1,40 +1,124 @@
 
-### GET: Retrieve all tasks
+### 1. HOME - CHECK API
+GET http://localhost:3000/
+
+### 2. AUTHENTICATION
+
+
+### 2.1 REGISTER USER
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "testuser@example.com",
+  "password": "Password123"
+}
+
+
+### 2.2 LOGIN USER
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "Password123"
+}
+
+
+### ==========================================
+### 3. TASK MANAGEMENT
+### ==========================================
+
+### Replace YOUR_LOGIN_TOKEN with the token returned by login.
+### Replace 1 with your actual task ID.
+
+### 3.1 CREATE TASK
+POST http://localhost:3000/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk3MDcwMTc3LCJleHAiOjE3OTcxNTY1Nzd9.0Mm1AV6HM_qFUQxgUGzeHuyTFQ1Fjz-Npap3LSv-T_Q
+
+{
+  "title": "Learn PostgreSQL and Prisma",
+  "description": "Complete the Todo Manager API assignment",
+  "completed": false,
+  "priority": "high"
+}
+
+
+### 3.2 GET ALL MY TASKS
+GET http://localhost:3000/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk3MDcwMTc3LCJleHAiOjE3OTcxNTY1Nzd9.0Mm1AV6HM_qFUQxgUGzeHuyTFQ1Fjz-Npap3LSv-T_Q
+
+
+### 3.3 GET ONE TASK
+GET http://localhost:3000/tasks/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk3MDcwMTc3LCJleHAiOjE3OTcxNTY1Nzd9.0Mm1AV6HM_qFUQxgUGzeHuyTFQ1Fjz-Npap3LSv-T_Q
+
+
+### 3.4 UPDATE TASK - PUT
+PUT http://localhost:3000/tasks/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk3MDcwMTc3LCJleHAiOjE3OTcxNTY1Nzd9.0Mm1AV6HM_qFUQxgUGzeHuyTFQ1Fjz-Npap3LSv-T_Q
+
+{
+  "title": "Master PostgreSQL and Prisma",
+  "description": "Complete and test the Todo Manager API",
+  "completed": true,
+  "priority": "high"
+}
+
+
+### 3.5 PARTIALLY UPDATE TASK - PATCH
+PATCH http://localhost:3000/tasks/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk3MDcwMTc3LCJleHAiOjE3OTcxNTY1Nzd9.0Mm1AV6HM_qFUQxgUGzeHuyTFQ1Fjz-Npap3LSv-T_Q
+
+{
+  "completed": false
+}
+
+
+### 3.6 DELETE TASK
+DELETE http://localhost:3000/tasks/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiaWF0IjoxNzk3MDcwMTc3LCJleHAiOjE3OTcxNTY1Nzd9.0Mm1AV6HM_qFUQxgUGzeHuyTFQ1Fjz-Npap3LSv-T_Q
+
+### ==========================================
+### 4. AUTHENTICATION SECURITY TESTS
+### ==========================================
+
+### 4.1 TRY GETTING TASKS WITHOUT TOKEN
 GET http://localhost:3000/tasks
 
-### GET: Retrieve task by ID
-GET http://localhost:3000/tasks/1
 
-### GET: Test missing task
-GET http://localhost:3000/tasks/99
-
-### POST: Create a task
+### 4.2 TRY CREATING TASK WITHOUT TOKEN
 POST http://localhost:3000/tasks
 Content-Type: application/json
 
 {
-    "title": "Learn MongoDB"
+  "title": "Unauthorized Task",
+  "description": "This should not be created",
+  "completed": false,
+  "priority": "low"
 }
 
-### PUT: Replace task 1
-PUT http://localhost:3000/tasks/1
+
+### 4.3 TRY LOGIN WITH WRONG PASSWORD
+POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-    "title": "Master Node.js and Express",
-    "completed": true
+  "email": "testuser@example.com",
+  "password": "WrongPassword123"
 }
 
-### PATCH: Partially update task 1
-PATCH http://localhost:3000/tasks/1
+
+### 4.4 TRY REGISTERING THE SAME EMAIL AGAIN
+POST http://localhost:3000/auth/register
 Content-Type: application/json
 
 {
-    "completed": false
+  "name": "Another User",
+  "email": "testuser@example.com",
+  "password": "Password123"
 }
-
-### DELETE: Delete task 2
-DELETE http://localhost:3000/tasks/2
-
-### GET: Verify deletion
-GET http://localhost:3000/tasks

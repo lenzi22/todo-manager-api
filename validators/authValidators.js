@@ -1,0 +1,33 @@
+
+const { z } = require('zod');
+
+const registerSchema = z.object({
+  name: z.string().trim().min(2, 'Name must be at least 2 characters'),
+  email: z.string().trim().email('Enter a valid email address'),
+  password: z.string().min(8, 'Password must be at least 8 characters')
+});
+
+const loginSchema = z.object({
+  email: z.string().trim().email('Enter a valid email address'),
+  password: z.string().min(1, 'Password is required')
+});
+
+const validate = (schema) => (req, res, next) => {
+  const result = schema.safeParse(req.body);
+
+  if (!result.success) {
+    return res.status(400).json({
+      message: 'Validation failed',
+      errors: result.error.issues.map((issue) => issue.message)
+    });
+  }
+
+  req.body = result.data;
+  next();
+};
+
+module.exports = {
+  registerSchema,
+  loginSchema,
+  validate
+};
